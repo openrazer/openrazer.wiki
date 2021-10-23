@@ -105,9 +105,3 @@ Start | ID | Reserved | Num Params | Reserved | Command | Sub Cmd | Params | Eff
 The Number of bytes in `Sub Cmd + Params` should equal the number (remember its hex) in "Num Params"
 
 After gathering lots of data, like the static effect in various colours, or the wave effect in each direction you can see we are starting to understand how the Synapse App works.
-
-# Phase 5 - Writing a test program
-
-This is #TODO
-
-Here should go an example of writing a very basic driver that can just flip some value (backlight intensity for example) - to have some barebones result a newbie can build upon.
