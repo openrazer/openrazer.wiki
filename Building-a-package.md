@@ -77,9 +77,11 @@ This is useful if you are developing a feature and you want to build from the lo
 
 The steps are the same as in the previous section except for step 2. Instead of editing the `source` line, do the following and replace the `/path/to/your/openrazer/source/tree` with your own:
 ```diff
---- a/PKGBUILD
-+++ b/PKGBUILD
-@@ -11,8 +11,12 @@ arch=('any')
+diff --git a/openrazer-git/PKGBUILD b/openrazer-git/PKGBUILD
+index f63764c..0ade1fe 100644
+--- a/openrazer-git/PKGBUILD
++++ b/openrazer-git/PKGBUILD
+@@ -11,8 +11,8 @@ arch=('any')
  url="https://github.com/openrazer/openrazer"
  license=('GPL2')
  makedepends=('git' 'python-setuptools')
@@ -87,14 +89,18 @@ The steps are the same as in the previous section except for step 2. Instead of 
 -sha256sums=('SKIP')
 +source=()
 +sha256sums=()
-+
-+prepare() {
-+    cp -ar "/path/to/your/openrazer/source/tree" "$srcdir/openrazer"
-+}
-
+ 
  pkgver() {
    cd "$_pkgbase"
-
+@@ -27,6 +27,8 @@ prepare() {
+     echo "Please build this package in a clean chroot (e.g. with https://wiki.archlinux.org/title/DeveloperWiki:Building_in_a_clean_chroot) or point your PATH variable to prefer /usr/bin/ temporarily."
+     return 1
+   fi
++
++  cp -ar "/path/to/your/openrazer/source/tree" "$srcdir/openrazer"
+ }
+ 
+ package_python-openrazer-git() {
 ```
 
 This will copy your local openrazer source tree to the src directory used by makepkg instead of cloning it from git.
