@@ -1,37 +1,28 @@
 # Troubleshooting Guide
 
-The most common issues are listed below. Please check if that fixes your issue before opening an issue!
+The most common issues are listed below. Please check here before opening an issue!
 
-## OpenRazer Version
-
-Please make sure the device you're using is actually supported in the stable version of OpenRazer. Check that the device ID is listed at https://github.com/openrazer/openrazer/tree/stable#openrazer and you have the latest release installed.
+## 1. Check device support
 
 To list your device's ID:
 
     lsusb | grep 1532
 
-**Also, please reboot and check if the issues persist.**
+Check that this device ID [matches the stable release list](https://github.com/openrazer/openrazer/tree/stable#device-support). Make sure that you have the [latest release installed](https://openrazer.github.io/#download) with your package manager.
+
+However, if your device [appears in this list](https://github.com/openrazer/openrazer/compare/stable...master), support was only recently added and will only work by installing the **development builds**, until the next release.
+
+* **On Ubuntu**, this is the ["daily" PPA.](https://launchpad.net/~openrazer/+archive/ubuntu/daily)
+* **On Arch**, these are the ["-git" AUR packages.](https://aur.archlinux.org/packages/openrazer-meta-git)
+* **For other distributions,** you may [build a package](https://github.com/openrazer/openrazer/wiki/Building-a-package) locally.
+
+**Also, be sure to reboot after installing different versions of the driver.**
 
 ----------------
 
-## Logs
-* Kernel module log: 
+## 2. Kernel Modules: Are they built properly?
 
-      dmesg
-
-* razer_mount log: 
-
-      sudo journalctl -b | grep -i razer_mount
-
-* Daemon log: 
-
-      cat ~/.local/share/openrazer/logs/razer.log
-
-----------------
-
-## Kernel modules (building)
-
-You can check if the kernel modules build properly with the following command (replace `$version` with the version of OpenRazer you have installed, e.g. `2.5.0`)
+You can check if the kernel modules build properly with the following command (replace `$version` with the version of OpenRazer you have installed, e.g. `3.2.0`)
 
     sudo dkms install openrazer-driver/$version
 
@@ -68,7 +59,10 @@ then you don't have the kernel headers for your current kernel installed.
 * On **Ubuntu**, this is usually `linux-headers-generic` or `linux-headers-generic-hwe-20.04` (HWE).
 
 
-## Kernel modules (loading)
+----------------
+
+## 3. Kernel Modules: Do they load properly?
+
 You can try loading the kernel module built by DKMS with
 
     sudo modprobe razerkbd
@@ -88,13 +82,32 @@ then the kernel doesn't allow the loading of an unsigned module because Secure B
 
 The easiest solution is disabling Secure Boot in the BIOS/UEFI. The complicated solution is signing the built kernel modules, so that the kernel accepts them. See [#98](https://github.com/openrazer/openrazer/issues/98) or just use your favorite search engine.
 
-## Daemon
+----------------
+
+## 4. Daemon: Has your user been added to the plugdev group?
 
 The OpenRazer daemon will refuse to start, if the current user isn't in the `plugdev` group which is needed to give your user permissions to access to sysfs files provided by the kernel modules. You will either see this in `~/.local/share/openrazer/logs/razer.log` or when you start the daemon with `openrazer-daemon -Fv` in the terminal.
 
-If you get the message `Unable to lock on the pidfile.` it means, that the daemon is already running.
+If you get the message `Unable to lock on the pidfile.`, it means that the daemon is already running.
 
 To fix this error, please run this command and reboot:
 
     sudo gpasswd -a $USER plugdev
 
+----------------
+
+## 5. Logs
+
+* Kernel module log: 
+
+      dmesg
+
+* razer_mount log: 
+
+      sudo journalctl -b | grep -i razer_mount
+
+* Daemon log: 
+
+      cat ~/.local/share/openrazer/logs/razer.log
+
+Try searching [open & closed](https://github.com/openrazer/openrazer/issues?q=is%3Aissue+) issues to see if this is a bug, an external problem affecting your system or a hardware-specific issue.
