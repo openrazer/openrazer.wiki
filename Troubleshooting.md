@@ -33,12 +33,23 @@ You can check if the kernel modules build properly with the following command (r
 > Module openrazer-driver/2.5.0 already installed on kernel 5.2.0-arch2-1-ARCH/x86_64
 > ```
 
-then the kernel modules are built properly.
+Success! The kernel modules are built properly.
 
 ⚠️ If you have multiple kernels installed, make sure the driver is built for the correct kernel version. Confirm this with:
 
     uname -r
     sudo dkms status
+
+⛔ If the output is:
+
+> ```
+> Error! Could not find module source directory.
+> Directory: /usr/src/openrazer-driver-3.3.0 does not exist.
+> ```
+
+The driver is missing. Install the `openrazer-driver-dkms` package for your distribution. `openrazer-meta` normally installs this dependency.
+
+In some cases, after installing this package, you may need to run the `dkms install` command above again.
 
 ⛔ If the output is e.g.
 
@@ -52,7 +63,7 @@ then the kernel modules are built properly.
 > /usr/lib/modules/5.2.0-arch2-1-ARCH/build or /usr/lib/modules/5.2.0-arch2-1-ARCH/source.
 > ```
 
-then you don't have the kernel headers for your current kernel installed. 
+The kernel headers for your current kernel are not installed.
 
 * On **Arch Linux** (+ derivatives), the kernel headers aren't a hard dependency of the [`dkms` package](https://wiki.archlinux.org/index.php/Dynamic_Kernel_Module_Support) because you can install different kernel flavors that have separate header packages. On Arch Linux you will probably have to install `linux-headers`. Manjaro packages their kernel by version so for example, for the 4.19 kernel, install the package `linux419-headers`. 
 * On **Fedora**, you are likely missing the `kernel-devel` package.
@@ -72,13 +83,20 @@ You can try loading the kernel module built by DKMS with
 
 ⛔ If this fails with
 > ```
+> modprobe: FATAL: Module razerkbd not found in directory
+> ```
+The driver is not installed for this kernel. Please go back to the last section to install them.
+
+
+⛔ If this fails with
+> ```
 > modprobe: ERROR: could not insert 'razerkbd': Required key not available
 > ```
 or
 > ```
 > modprobe: ERROR: could not insert 'razerkbd': Operation not permitted
 > ```
-then the kernel doesn't allow the loading of an unsigned module because Secure Boot is enabled.
+The kernel doesn't allow the loading of an unsigned module because Secure Boot is enabled.
 
 The easiest solution is disabling Secure Boot in the BIOS/UEFI. The complicated solution is signing the built kernel modules, so that the kernel accepts them. See [#98](https://github.com/openrazer/openrazer/issues/98) or just use your favorite search engine.
 
