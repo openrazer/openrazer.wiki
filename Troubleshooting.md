@@ -116,9 +116,13 @@ To fix this error, please run this command and reboot:
 
 ## 5. Logs
 
+* List currently loaded modules:
+
+      lsmod | grep razer
+
 * Kernel module log: 
 
-      dmesg
+      dmesg | grep razer
 
 * razer_mount log: 
 
