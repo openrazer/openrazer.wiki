@@ -132,4 +132,8 @@ To fix this error, please run this command and reboot:
 
       cat ~/.local/share/openrazer/logs/razer.log
 
+* List sysfs permissions for driver device files:
+
+      ls -al /sys/bus/hid/drivers/razer*/*1532*/
+
 Try searching [open & closed](https://github.com/openrazer/openrazer/issues?q=is%3Aissue+) issues to see if this is a bug, an external problem affecting your system or a hardware-specific issue.
