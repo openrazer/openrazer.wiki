@@ -1,8 +1,8 @@
 # Only for the maintainer of this software!
 
 ## git repo stuff
-* `export ver=3.1.0` / `set ver 3.1.0`
-* Debian changelog (`dch -v $ver -D focal -u high`)
+* `export ver=3.1.0` / `set ver 3.4.0`
+* Debian changelog (`dch -v $ver -D jammy -u high`)
 * `bumpversion --allow-dirty major/minor/patch`
 * `git commit -a -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
