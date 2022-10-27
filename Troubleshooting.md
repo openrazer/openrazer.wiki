@@ -96,6 +96,10 @@ or
 > ```
 > modprobe: ERROR: could not insert 'razerkbd': Operation not permitted
 > ```
+or
+> ```
+> modprobe: ERROR: could not insert 'razerkbd': Key was rejected by service
+> ```
 The kernel doesn't allow the loading of an unsigned module because Secure Boot is enabled.
 
 The easiest solution is disabling Secure Boot in the BIOS/UEFI. The complicated solution is signing the built kernel modules, so that the kernel accepts them. See [#98](https://github.com/openrazer/openrazer/issues/98) or just use your favorite search engine.
