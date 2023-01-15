@@ -5,7 +5,8 @@
 | 0x00 | 0x0b |args 05, pairing?|
 | 0x00 | 0x33 |(Viper) Left hand/right hand switch, args: 0x00 right hand, 0x01 left hand|
 | 0x00 | 0x41 |args 010296, pair device 0296?|
-| 0x00 | 0x46 |args 01, something with pairing?|
+| 0x00 | 0x42 |args 0296, unpair device 0296?|
+| 0x00 | 0x46 |args 01, something with pairing? maybe start pairing scan?|
 | 0x00 | 0x87 |different return values|
 | 0x00 | 0xb3 |See 0x33 (left/right hand mode)|
 | 0x00 | 0xb5 |args 0100000000 or 0100100010|
