@@ -11,7 +11,7 @@
 | 0x00 | 0xb3 |See 0x33 (left/right hand mode)|
 | 0x00 | 0xb5 |args 0100000000 or 0100100010|
 | 0x00 | 0xb8 |args 00|
-| 0x00 | 0xb9 |args 00 or 01 or 04|
+| 0x00 | 0xb9 |args 00 or 01 or 03 or 04|
 | 0x00 | 0xbb |args 00|
 | 0x00 | 0xbc |args 000000 or 018000|
 | 0x00 | 0xbf |data size 31, something like "get paired devices"? 0:number of possible paired devices, 1: device1 paired/connected?, 2-3: pid of device1, 4: device2 paired/connected?, 5-6: pid of device2 (0xffff if not paired)|
@@ -43,6 +43,12 @@
 | 0x0d | 0x83 |00000000000017171d2b2b2b|
 | 0x0f | 0x02 |razer naga with 000008000000 for getting static color to work apparently|
 | 0x0f | 0x80 |args 0519030612 or 0519030616; 1532:0a24 and others|
+| 0x15 | 0x00 |args 0102|
+| 0x15 | 0x07 |bunch of args|
+| 0x15 | 0x03 |lots and lots of args|
+| 0x15 | 0x04 |lots and lots of args|
+| 0x15 | 0x09 |lots and lots of args|
+| 0x15 | 0x85 |args 005000500050|
 
 ## On-board memory
 
