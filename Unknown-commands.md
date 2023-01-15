@@ -13,11 +13,13 @@
 | 0x00 | 0xb8 |args 00|
 | 0x00 | 0xb9 |args 00 or 01 or 04|
 | 0x00 | 0xbb |args 00|
-| 0x00 | 0xbc |args 000000|
+| 0x00 | 0xbc |args 000000 or 018000|
 | 0x00 | 0xbf |data size 31, something like "get paired devices"? 0:number of possible paired devices, 1: device1 paired/connected?, 2-3: pid of device1, 4: device2 paired/connected?, 5-6: pid of device2 (0xffff if not paired)|
 | 0x00 | 0xc5 |paired device1?|
 | 0x02 | 0x0c |custom frame?|
+| 0x02 | 0x0d |some args|
 | 0x02 | 0x12 |e.g. 011f00000000000000000000|
+| 0x02 | 0x8d |bunch of args, 0-1: ascending number?, 2: 00/01, different lengths|
 | 0x02 | 0x92 |len 7 or 9, 021f0000000000|
 | 0x03 | 0x0c |Kraken V3 Pro, long args|
 | 0x04 | 0x06 |custom frame?|
@@ -26,8 +28,13 @@
 | 0x05 | 0x80 |Viper, args 01|
 | 0x05 | 0x81 |Viper, args 0101|
 | 0x05 | 0x8a |Viper, args 01|
-| 0x06 | 0x80 |args 0000|
+| 0x06 | 0x08 |some data as args|
+| 0x06 | 0x09 |bunch of args|
+| 0x06 | 0x0c |lots of args|
+| 0x06 | 0x80 |args 0000 or 0001 or 0002|
 | 0x06 | 0x8e |some data as args|
+| 0x07 | 0x08 |args 0001|
+| 0x07 | 0x0b |args 0100007814, 0101007814, 010100b414|
 | 0x0b | 0x03 |args either 000400 or 000401 or 000500 or 000501 - calibration stuff|
 | 0x0b | 0x05 |calibration stuff|
 | 0x0b | 0x09 |args 00040000 or 00050100|
@@ -35,7 +42,7 @@
 | 0x0d | 0x07 |args 000100, 000101, 000102, 000200, 000201, 000202|
 | 0x0d | 0x83 |00000000000017171d2b2b2b|
 | 0x0f | 0x02 |razer naga with 000008000000 for getting static color to work apparently|
-| 0x0f | 0x80 |args 0519030612; 1532:0a24|
+| 0x0f | 0x80 |args 0519030612 or 0519030616; 1532:0a24 and others|
 
 ## On-board memory
 
