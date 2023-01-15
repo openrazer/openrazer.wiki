@@ -2,12 +2,19 @@
 |-------|-----|-------|
 | 0x00 | 0x00 ||
 | 0x00 | 0x08 |args either 00000000 or 01000000|
+| 0x00 | 0x0b |args 05, pairing?|
 | 0x00 | 0x33 |(Viper) Left hand/right hand switch, args: 0x00 right hand, 0x01 left hand|
+| 0x00 | 0x41 |args 010296, pair device 0296?|
+| 0x00 | 0x46 |args 01, something with pairing?|
 | 0x00 | 0x87 |different return values|
 | 0x00 | 0xb3 |See 0x33 (left/right hand mode)|
 | 0x00 | 0xb5 |args 0100000000 or 0100100010|
 | 0x00 | 0xb8 |args 00|
-| 0x00 | 0xb9 |args 01|
+| 0x00 | 0xb9 |args 00 or 01 or 04|
+| 0x00 | 0xbb |args 00|
+| 0x00 | 0xbc |args 000000|
+| 0x00 | 0xbf |data size 31, something like "get paired devices"? 0:number of possible paired devices, 1: device1 paired/connected?, 2-3: pid of device1, 4: device2 paired/connected?, 5-6: pid of device2 (0xffff if not paired)|
+| 0x00 | 0xc5 |paired device1?|
 | 0x02 | 0x0c |custom frame?|
 | 0x02 | 0x12 |e.g. 011f00000000000000000000|
 | 0x02 | 0x92 |len 7 or 9, 021f0000000000|
