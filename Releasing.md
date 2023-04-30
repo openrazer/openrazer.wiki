@@ -23,8 +23,10 @@ https://code.launchpad.net/~openrazer/openrazer/+git/openrazer
 https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 
 ## arch stuff
-* just update it
-* git push
+* update openrazer AUR package
+
+## alpine linux stuff
+* update community/openrazer package
 
 ## OBS stuff
 * `./UPDATE.sh $ver 0`
