@@ -2,25 +2,33 @@
 
 The most common issues are listed below. Please check here before opening an issue!
 
-## 1. Check device support
+## Check device support
 
-To list your device's ID:
+To list USB PIDs for your Razer hardware, run this in a Terminal:
 
     lsusb | grep 1532
 
-Check that this device ID [matches the stable release list](https://github.com/openrazer/openrazer/tree/stable#device-support). Make sure that you have the [latest release installed](https://openrazer.github.io/#download) with your package manager.
+👉🏼 Check your device ID matches a device on [this stable release list](https://github.com/openrazer/openrazer/tree/stable#device-support). 
 
-However, if your device [appears in this list](https://github.com/openrazer/openrazer/compare/stable...master), support was only recently added and will only work by installing the **development builds**, until the next release.
+❌ If it's not listed, does your device [appear in this list](https://github.com/openrazer/openrazer/compare/stable...master) instead? If so, that would mean support was recently added, so you'll need to install a development build until the next release:
 
-* **On Ubuntu**, this is the ["daily" PPA.](https://launchpad.net/~openrazer/+archive/ubuntu/daily)
-* **On Arch**, these are the ["-git" AUR packages.](https://aur.archlinux.org/packages/openrazer-meta-git)
+* **On Ubuntu**, add our ["daily" PPA](https://launchpad.net/~openrazer/+archive/ubuntu/daily) and update.
+* **On Arch**, install the ["-git" AUR packages](https://aur.archlinux.org/packages/openrazer-meta-git) instead.
 * **For other distributions,** you may [build a package](https://github.com/openrazer/openrazer/wiki/Building-a-package) locally.
 
-**Also, be sure to reboot after installing different versions of the driver.**
+(Be sure to reboot after installing different versions of the driver)
+
+❌ If your device USB PID does not appear on these lists, it is not yet supported. [Check for open issues & pull requests](https://github.com/openrazer/openrazer/issues?q=is%3Aopen+label%3A%22Device+Support%22) and subscribe to them for updates, or [try implementing support yourself](https://github.com/openrazer/openrazer/blob/master/DEVELOPMENT.md). For new devices with a different USB PID, please [create a new issue](https://github.com/openrazer/openrazer/issues/new/choose).
 
 ----------------
 
-## 2. Kernel Modules: Are they built properly?
+## Is OpenRazer up-to-date?
+
+Some Linux distributions package OpenRazer into their official repositories. Sometimes, this version is for an older version which did not have support for your device. Try installing using the [instructions from our website](https://openrazer.github.io/#download), which is packaged for the [latest version](https://github.com/openrazer/openrazer/releases/latest).
+
+----------------
+
+## Kernel Modules: Are they built properly?
 
 You can check if the kernel modules build properly with the following command (replace `$version` with the version of OpenRazer you have installed, e.g. `3.2.0`)
 
@@ -72,7 +80,7 @@ The kernel headers for your current kernel are not installed.
 
 ----------------
 
-## 3. Kernel Modules: Do they load properly?
+## Kernel Modules: Do they load properly?
 
 You can try loading the kernel module built by DKMS with
 
@@ -113,7 +121,7 @@ Other security solutions like kernel lockdown could also prohibit you from loadi
 
 ----------------
 
-## 4. Daemon: Has your user been added to the plugdev group?
+## Daemon: Has your user been added to the plugdev group?
 
 The OpenRazer daemon will refuse to start, if the current user isn't in the `plugdev` group which is needed to give your user permissions to access to sysfs files provided by the kernel modules. You will either see this in `~/.local/share/openrazer/logs/razer.log` or when you start the daemon with `openrazer-daemon -Fv` in the terminal.
 
@@ -125,7 +133,7 @@ To fix this error, please run this command and reboot:
 
 ----------------
 
-## 5. Logs
+## Where to find logs
 
 * List currently loaded modules:
 
