@@ -30,6 +30,8 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * `osc addremove`
 * `osc commit`
 
+(A copy of the OBS files are stored at https://github.com/openrazer/OBS-packaging)
+
 ## Website stuff
 * `./scripts/update-device-list.sh`
 * (Optional) Run `./scripts/watch.sh` and check http://localhost:4000
