@@ -22,9 +22,6 @@ https://code.launchpad.net/~openrazer/openrazer/+git/openrazer
 * "Request builds" for stable
 https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 
-## arch stuff
-* update openrazer AUR package
-
 ## alpine linux stuff
 * update community/openrazer package
 
