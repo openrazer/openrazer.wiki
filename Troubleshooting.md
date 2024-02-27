@@ -86,6 +86,7 @@ You can try loading the kernel module built by DKMS with
 
     sudo modprobe razerkbd
 
+(Possible modules: `razerkbd`, `razermouse`, `razeraccessory`, `razerkraken`)
 
 ✅ No output indicates success.
 
