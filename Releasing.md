@@ -23,7 +23,7 @@ https://code.launchpad.net/~openrazer/openrazer/+git/openrazer
 https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 
 ## alpine linux stuff
-* update community/openrazer package
+* update community/openrazer package (e.g. `abump openrazer-$ver` - use `--single` for Luca's script)
 
 ## OBS stuff
 * `./UPDATE.sh $ver 0`
@@ -37,4 +37,4 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * (Optional) Run `./scripts/watch.sh` and check http://localhost:4000
 
 ## Social media
-* Post release announcement on Mastodon and Twitter.
+* Post release announcement on Mastodon.
