@@ -35,7 +35,7 @@ You can check if the kernel modules build properly with the following command (r
     sudo dkms install openrazer-driver/$version
 
 
-✅ If the output is e.g.
+✅ **If the output is similar to:**
 
 > ```
 > Module openrazer-driver/2.5.0 already installed on kernel 5.2.0-arch2-1-ARCH/x86_64
@@ -48,7 +48,7 @@ Success! The kernel modules are built properly.
     uname -r
     sudo dkms status
 
-⛔ If the output is:
+⛔ **If the output is:**
 
 > ```
 > Error! Could not find module source directory.
@@ -59,7 +59,7 @@ The driver is missing. Install the `openrazer-driver-dkms` package for your dist
 
 In some cases, after installing this package, you may need to run the `dkms install` command above again.
 
-⛔ If the output is e.g.
+⛔ **If the output is similar to:**
 
 > ```
 > Creating symlink /var/lib/dkms/openrazer-driver/2.5.0/source ->
@@ -88,16 +88,29 @@ You can try loading the kernel module built by DKMS with
 
 (Possible modules: `razerkbd`, `razermouse`, `razeraccessory`, `razerkraken`)
 
-✅ No output indicates success.
+✅ **No output indicates success.**
 
-⛔ If this fails with
+⛔ **If this fails with:**
 > ```
 > modprobe: FATAL: Module razerkbd not found in directory
 > ```
 The driver is not installed for this kernel. Please go back to the last section to install them.
 
+⛔ **If this fails with:**
 
-⛔ If this fails with
+> ```
+> modprobe: ERROR: could not insert 'razerkbd': Invalid argument
+> ```
+It's likely the driver was not built properly or is outdated. For example, the system was updated to a newer kernel, but the driver is still built with older kernel headers. Reinstalling the driver via DKMS should do the trick:
+
+```
+sudo dkms remove openrazer-driver/3.8.0 --all
+sudo dkms install openrazer-driver/3.8.0
+```
+_(Replace `3.8.0` with the appropriate OpenRazer version)_
+
+
+⛔ **If this fails with:**
 > ```
 > modprobe: ERROR: could not insert 'razerkbd': Required key not available
 > ```
@@ -112,13 +125,13 @@ or
 
 This is probably because **Secure Boot** is enabled in your BIOS/UEFI settings.
 
-Since OpenRazer is an out-of-tree driver in the form of source code, the module is built locally for your kernel during installation (and repeats again when the kernel is upgraded). For most distros, this done by DKMS. Unfortunately, nothing signs that binary so the kernel cannot load OpenRazer while secure boot is on.
+Since OpenRazer is an out-of-tree driver in the form of source code, the module is built locally for your kernel during installation (and repeats again when the kernel is upgraded). For most distros, this done by DKMS. Unfortunately, nothing signs that binary so the kernel refuses to load OpenRazer while secure boot is on.
 
 The easiest solution is to disable secure boot. This allows your system to load unsigned drivers.
 
 The complicated solution is to sign the module yourself. OpenRazer can't do this as we are not distributing a kernel or binary. Debian has some good documentation on [Secure Boot](https://wiki.debian.org/SecureBoot), but please use your favourite search engine on how to sign them for your distro.
 
-Other security solutions like kernel lockdown could also prohibit you from loading an (unsigned) kernel module. Please make sure those are also configured appropriately.
+Other security solutions like kernel lockdown could also prohibit you from loading an (unsigned) kernel module. If you have a feature like this enabled, make sure those are also configured appropriately.
 
 ----------------
 
