@@ -26,14 +26,21 @@ To list USB PIDs for your Razer hardware, run this in a Terminal:
 
 Some Linux distributions package OpenRazer into their official repositories. Sometimes, this version is for an older version which did not have support for your device. Try installing using the [instructions from our website](https://openrazer.github.io/#download), which is packaged for the [latest version](https://github.com/openrazer/openrazer/releases/latest).
 
+You can check the daemon and driver version using these commands, but preferably use your distro's package manager.
+```
+openrazer-daemon --version
+```
+```
+sudo dkms status | grep openrazer
+```
+
 ----------------
 
 ## Kernel Modules: Are they built properly?
 
-You can check if the kernel modules build properly with the following command (replace `$version` with the version of OpenRazer you have installed, e.g. `3.2.0`)
+You can check if the kernel modules build properly with the following command. Replace `3.8.0` with the version you have installed.
 
-    sudo dkms install openrazer-driver/$version
-
+    sudo dkms install openrazer-driver/3.8.0
 
 ✅ **If the output is similar to:**
 
@@ -43,10 +50,7 @@ You can check if the kernel modules build properly with the following command (r
 
 Success! The kernel modules are built properly.
 
-⚠️ If you have multiple kernels installed, make sure the driver is built for the correct kernel version. Confirm this with:
-
-    uname -r
-    sudo dkms status
+⚠️ If you have multiple kernels installed, make sure the driver is built for the correct kernel version. You may just need to install the DKMS module again.
 
 ⛔ **If the output is:**
 
@@ -130,6 +134,8 @@ Since OpenRazer is an out-of-tree driver in the form of source code, the module 
 The easiest solution is to disable secure boot. This allows your system to load unsigned drivers.
 
 The complicated solution is to sign the module yourself. OpenRazer can't do this as we are not distributing a kernel or binary. Debian has some good documentation on [Secure Boot](https://wiki.debian.org/SecureBoot), but please use your favourite search engine on how to sign them for your distro.
+
+* [Reference for Ubuntu](https://github.com/openrazer/openrazer/issues/2273)
 
 Other security solutions like kernel lockdown could also prohibit you from loading an (unsigned) kernel module. If you have a feature like this enabled, make sure those are also configured appropriately.
 
