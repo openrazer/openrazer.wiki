@@ -127,17 +127,9 @@ or
 > modprobe: ERROR: could not insert 'razerkbd': Key was rejected by service
 > ```
 
-This is probably because **Secure Boot** is enabled in your BIOS/UEFI settings.
+This is probably because **Secure Boot** is enabled in your BIOS/UEFI settings. See [Secure Boot](https://github.com/openrazer/openrazer/wiki/Secure-Boot) page for further information.
 
-Since OpenRazer is an out-of-tree driver in the form of source code, the module is built locally for your kernel during installation (and repeats again when the kernel is upgraded). For most distros, this done by DKMS. Unfortunately, nothing signs that binary so the kernel refuses to load OpenRazer while secure boot is on.
-
-The easiest solution is to disable secure boot. This allows your system to load unsigned drivers.
-
-The complicated solution is to sign the module yourself. OpenRazer can't do this as we are not distributing a kernel or binary. Debian has some good documentation on [Secure Boot](https://wiki.debian.org/SecureBoot), but please use your favourite search engine on how to sign them for your distro.
-
-* [Reference for Ubuntu](https://github.com/openrazer/openrazer/issues/2273)
-
-Other security solutions like kernel lockdown could also prohibit you from loading an (unsigned) kernel module. If you have a feature like this enabled, make sure those are also configured appropriately.
+In rare circumstances, if you have disabled secure boot and this error appears, there may another security solution present (such as kernel lockdown) which may be prohibiting you from loading an (unsigned) kernel module. If you have a feature like this enabled, make sure those are also configured appropriately.
 
 ----------------
 
