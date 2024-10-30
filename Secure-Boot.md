@@ -4,6 +4,7 @@ Since OpenRazer is an out-of-tree driver in the form of source code, the module 
 
 This wiki covers Ubuntu (which applies to derivatives, like Linux Mint), see [Further Reading](#further-reading) for other distros.
 
+**Note:** If you dual boot with Windows that uses a encrypted BitLocker partition, you may need the recovery key if you tamper or disable secure boot.
 
 ## Ubuntu 24.04+
 
