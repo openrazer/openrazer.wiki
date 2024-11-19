@@ -145,6 +145,18 @@ To fix this error, please run this command and reboot:
 
 ----------------
 
+## Daemon: Service status
+
+To check the status of the daemon you can also check with systemd using:
+
+    systemctl --user status openrazer-daemon.service
+
+Similarly, you can start/stop/restart the daemon using:
+
+    systemctl --user restart openrazer-daemon.service
+
+----------------
+
 ## Where to find logs
 
 * List currently loaded modules:
@@ -153,7 +165,7 @@ To fix this error, please run this command and reboot:
 
 * Kernel module log: 
 
-      dmesg | grep razer
+      sudo dmesg | grep razer
 
 * razer_mount log: 
 
