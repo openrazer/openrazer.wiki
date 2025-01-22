@@ -6,6 +6,14 @@ This wiki covers Ubuntu (which applies to derivatives, like Linux Mint), see [Fu
 
 **Note:** If you dual boot with Windows that uses a encrypted BitLocker partition, you may need the recovery key if you tamper or disable secure boot.
 
+### Current Status
+
+The `mokutil` command can tell you the current status of secure boot.
+
+You may need to install the package. e.g. in Debian/Ubuntu using `sudo apt install mokutil` or on Arch Linux: `sudo pacman -S mokutil`
+
+    sudo mokutil --sb-state
+
 ## Ubuntu 24.04+
 
 Assuming a typical installation with secure boot enabled:
