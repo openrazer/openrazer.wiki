@@ -2,7 +2,7 @@
 
 ## git repo stuff
 * `export ver=3.9.0` / `set ver 3.9.0`
-* Debian changelog (`dch -v $ver -D noble -u high`) - under `podman run --rm -it -v $PWD:/data debian:latest`, `apt update && apt install devscripts neovim && cd /data`
+* Debian changelog: under `podman run --rm -it -v $PWD:/data debian:latest`, `apt update && apt -y install devscripts neovim && cd /data`, `dch -v $ver -D noble -u high`
 * `bumpversion --allow-dirty major/minor/patch` -- todo: bumpversion is unmaintained
 * `git commit -a -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
