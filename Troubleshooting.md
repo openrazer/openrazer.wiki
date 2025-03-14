@@ -22,6 +22,18 @@ To list USB PIDs for your Razer hardware, run this in a Terminal:
 
 ----------------
 
+## Do you use a KVM switch or USB hub?
+
+Rarely, KVMs and USB hubs can be the problem, depending on the brand or vendor.
+
+* Try a different USB port, ideally a port directly connected to the motherboard. 
+* If it's a USB 2.0 device, try using USB 2.0 ports or a USB 2.0 hub to rule out any USB 3.0 quirks.
+* If it's a KVM switch, check its documentation for any USB port differences or compatibility features (e.g. passthrough).
+
+If you're using [an application](https://openrazer.github.io/#apps), close out and re-open them to refresh the device list.
+
+----------------
+
 ## Is OpenRazer up-to-date?
 
 Some Linux distributions package OpenRazer into their official repositories. Sometimes, this version is for an older version which did not have support for your device. Try installing using the [instructions from our website](https://openrazer.github.io/#download), which is packaged for the [latest version](https://github.com/openrazer/openrazer/releases/latest).
