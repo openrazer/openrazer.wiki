@@ -192,3 +192,11 @@ Similarly, you can start/stop/restart the daemon using:
       ls -al /sys/bus/hid/drivers/razer*/*1532*/
 
 Try searching [open & closed](https://github.com/openrazer/openrazer/issues?q=is%3Aissue+) issues to see if this is a bug, an external problem affecting your system or a hardware-specific issue.
+
+----------------
+
+## Try a hardware reset
+
+Very rarely, sometimes resetting the device can resolve an issue. Check the documentation on Razer's website for any instructions on performing a device reset. This might involve holding a button for a long time, or holding a key while plugging in.
+
+If you have access to a Windows computer with Razer Synapse installed, you could try resetting the device using software as well.
