@@ -2,7 +2,7 @@
 
 ## git repo stuff
 * `export ver=3.9.0` / `set ver 3.9.0`
-* Debian changelog: under `podman run --rm -it -v $PWD:/data -e TZ=$(timedatectl show -P Timezone) -e ver=$ver -e DEBEMAIL -e DEBFULLNAME debian:latest`, `apt update && apt -y install devscripts neovim && cd /data`, `dch -v $ver -D noble -u high`
+* Debian changelog: under `podman run --rm -it -v $PWD:/data -e TZ=$(timedatectl show -P Timezone) -e ver=$ver -e DEBEMAIL -e DEBFULLNAME debian:latest`, `apt update && apt -y install devscripts neovim && cd /data && dch -v $ver -D noble -u high`
 * `bumpversion --allow-dirty major/minor/patch` -- todo: bumpversion is unmaintained
 * `git commit -a -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
