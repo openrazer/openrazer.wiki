@@ -179,6 +179,10 @@ If you have access to a Windows computer with Razer Synapse installed, you could
 
 If your device is newer and been used with Razer Synapse 4 under Windows, there has been reports of buttons or features that stop working ([#2507](https://github.com/openrazer/openrazer/issues/2507#issuecomment-3167609518), [#2428](https://github.com/openrazer/openrazer/issues/2428#issuecomment-3157588688)). Uninstalling Synapse 4 and downgrading to Synapse 3 may reinitialise the mouse in a way that fixes the problem.
 
+Device compatibility and a download for Razer Synapse 3 can be found here:
+
+* https://mysupport.razer.com/app/answers/detail/a_id/4130/~/razer-synapse-3-supported-devices
+
 ----------------
 
 ## Where to find logs
