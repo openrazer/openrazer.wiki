@@ -44,6 +44,11 @@ To be able to monitor USB traffic, you need to load a kernel module(You will nee
 $ sudo modprobe usbmon
 ```
 
+You may also need to run the following command to set up permissions:
+```
+$ sudo setfacl -m u:$USER:r /dev/usbmon*
+```
+
 You are now ready to start Wireshark, do so. You should be able to see usbmon interfaces in the interfaces list. To know which one to pick, you need to know which bus it is on. 
 ```
 $ lsusb
