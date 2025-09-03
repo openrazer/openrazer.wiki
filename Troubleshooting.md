@@ -169,6 +169,12 @@ Similarly, you can start/stop/restart the daemon using:
 
 ----------------
 
+## Are you using Bazzite OS (or similar)?
+
+Some Linux distros may support OpenRazer through their own patches or update schedule. Bazzite, for instance, uses [this fork.](https://github.com/ublue-os/openrazer) Try seeking help through your distro's support channel first.
+
+----------------
+
 ## Try a hardware reset
 
 Very rarely, sometimes resetting the device can resolve an issue. Check the documentation on Razer's website for any instructions on performing a device reset. This might involve holding a button for a long time, or holding a key while plugging in.
