@@ -26,9 +26,6 @@ The sysfs driver is documented in the wiki:
 ```bash
 #!/bin/bash
 
-# Allow time for the kernel to initialise devices
-sleep 2
-
 # Apply a static green (#00FF00) to each compatible Razer device (VID 1532)
 for dev in /sys/bus/hid/devices/0003:1532:*/matrix_effect_static
 do
@@ -48,8 +45,8 @@ File contents:
 ```ini
 [Unit]
 Description=Apply OpenRazer lighting on boot
-After=multi-user.target
-Requires=multi-user.target
+After=local-fs.target systemd-udev-settle.service
+Requires=local-fs.target systemd-udev-settle.service
 
 [Service]
 Type=oneshot
