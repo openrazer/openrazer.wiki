@@ -147,6 +147,9 @@ In rare circumstances, if you have disabled secure boot and this error appears, 
 
 ## Daemon: Has your user been added to the plugdev group?
 
+> [!NOTE]
+> **If you use a distro based on Arch Linux:** Since November 2025, the packager [patched the user group](https://gitlab.archlinux.org/archlinux/packaging/packages/openrazer/-/commit/0b1efe9e8772b978a858e3be6862150566a7559e). Use `openrazer` instead of `plugdev`.
+
 The OpenRazer daemon will refuse to start, if the current user isn't in the `plugdev` group which is needed to give your user permissions to access to sysfs files provided by the kernel modules. You will either see this in `~/.local/share/openrazer/logs/razer.log` or when you start the daemon with `openrazer-daemon -Fv` in the terminal.
 
 If you get the message `Unable to lock on the pidfile.`, it means that the daemon is already running.
