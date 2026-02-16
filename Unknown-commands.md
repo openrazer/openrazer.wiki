@@ -42,6 +42,7 @@
 | 0x0d | 0x07 |args 000100, 000101, 000102, 000200, 000201, 000202|
 | 0x0d | 0x83 |00000000000017171d2b2b2b|
 | 0x0f | 0x02 |razer naga with 000008000000 for getting static color to work apparently|
+| 0x0f | 0x10 |args 01, BlackWidow V4 Pro 75%
 | 0x0f | 0x80 |args 0519030612 or 0519030616; 1532:0a24 and others|
 | 0x15 | 0x00 |args 0102|
 | 0x15 | 0x07 |bunch of args|
@@ -49,6 +50,10 @@
 | 0x15 | 0x04 |lots and lots of args|
 | 0x15 | 0x09 |lots and lots of args|
 | 0x15 | 0x85 |args 005000500050|
+| 0x17 | 0x00 |args 01000106, BlackWidow V4 Pro 75%|
+| 0x17 | 0x1d |args 0000 or 0707, BlackWidow V4 Pro 75%|
+| 0x17 | 0x17 |args 0101, 0102 up to 010e, BlackWidow V4 Pro 75%|
+| 0x17 | 0x18 |args 010001, BlackWidow V4 Pro 75%|
 
 ## On-board memory
 
